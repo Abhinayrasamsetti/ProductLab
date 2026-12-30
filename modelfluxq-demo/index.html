@@ -1,1 +1,35 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ModelFluxQ · Public concept demo</title><link rel="stylesheet" href="style.css"><script defer src="demo.js"></script></head><body><main class="workspace"><header><div class="brand"><div class="logo">M<span>Q</span></div><h2>ModelFluxQ</h2></div><span class="badge">SIMULATION ONLY</span></header><div class="hero"><p class="eyebrow">LOCAL-FIRST AI CONTROL</p><h1>Measure the model.<br><span>Own the infrastructure.</span></h1><p>This static public concept has no operational backend, model inference or real worker connections.</p></div><div class="grid"><article class="card"><p class="eyebrow">INFERA</p><h3>Routing preview</h3><select id="mode"><option>Local preferred</option><option>Fixture only</option><option>Local only</option></select><button id="route" class="primary">Illustrate route</button><pre id="routeOut">No simulation yet</pre></article><article class="card"><p class="eyebrow">OBSERVA</p><h3>Trace concept</h3><button id="trace" class="ghost">Illustrate trace</button><pre id="traceOut">No simulated trace</pre></article><article class="card"><p class="eyebrow">EDGEMIND</p><h3>Worker status</h3><button id="edge" class="ghost">Toggle illustrative heartbeat</button><pre id="edgeOut">Simulated unavailable</pre></article></div><footer>Developed by Abhinay · Simulated demonstration only</footer></main></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ModelFluxQ 1.1 · Public product demo</title>
+<link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="style.css"><script defer src="demo.js"></script>
+</head>
+<body>
+<main class="workspace">
+<header><div class="brand"><div class="logo">M<span>Q</span></div><div><h2>ModelFluxQ</h2><small>INTELLIGENCE CONTROL PLANE / 1.1.0</small></div></div><span class="badge">SIMULATION ONLY</span></header>
+<section class="hero">
+<p class="eyebrow">PRIVATE BY DESIGN · ENGINEERING FIRST</p>
+<h1>Measure the model.<br><span>Own the infrastructure.</span></h1>
+<p>A local-first AI control plane for explainable model routing, privacy-preserving telemetry and isolated edge worker visibility.</p>
+<div class="hero-bands"><span><b>01</b> Route</span><span><b>02</b> Observe</span><span><b>03</b> Govern</span></div>
+<p class="notice">Interactive public simulation only. No operational backend, model inference, login credentials or real worker connections.</p>
+</section>
+<div class="grid metric-grid">
+<article class="card"><p class="eyebrow">Routing</p><div class="number">Policy-first</div><p>See an explanation before executing a model request.</p></article>
+<article class="card"><p class="eyebrow">Telemetry</p><div class="number">Metadata</div><p>Private runtime persists bounded request metadata, not prompts.</p></article>
+<article class="card"><p class="eyebrow">External access</p><div class="number">Held</div><p>No automatic paid fallback; independent free-account verification required.</p></article>
+</div>
+<section class="card flow"><p class="eyebrow">SYSTEM FLOW / ILLUSTRATIVE</p><h2>Control before inference</h2><div class="flowline"><div><strong>Local operator</strong><small>One-time session</small></div><span>→</span><div><strong>Infera</strong><small>Policy decisions</small></div><span>→</span><div><strong>Local models</strong><small>Optional Ollama / fixture</small></div><span>→</span><div><strong>Observa</strong><small>Metadata and evaluation</small></div></div><p>Every simulated interaction below is local to this page. No network requests for inference or telemetry.</p></section>
+<div class="grid">
+<article class="card"><p class="eyebrow">INFERA</p><h3>Routing preview</h3><p>Choose a policy and task to see why a route is accepted or blocked.</p><label>Policy<select id="mode"><option>Local preferred</option><option>Fixture only</option><option>Local only</option></select></label><label>Capability<select id="task"><option>chat</option><option>summarize</option><option>classify</option></select></label><button id="route" class="primary">Illustrate route</button><pre id="routeOut" aria-live="polite">No simulation yet</pre></article>
+<article class="card"><p class="eyebrow">OBSERVA</p><h3>Trace concept</h3><p>An illustrative privacy-safe record; actual latency and token counts require the private runtime.</p><button id="trace" class="ghost">Illustrate trace</button><pre id="traceOut" aria-live="polite">No simulated trace</pre></article>
+<article class="card"><p class="eyebrow">EDGEMIND</p><h3>Worker status</h3><p>Heartbeat-only registry in the private runtime. Remote execution is excluded.</p><button id="edge" class="ghost">Toggle illustrative heartbeat</button><pre id="edgeOut" aria-live="polite">Simulated unavailable</pre></article>
+</div>
+<section class="card"><p class="eyebrow">SECURITY / ILLUSTRATIVE</p><h2>Test the boundary</h2><p>Explore decisions, not a fake login screen. The actual platform uses a one-time loopback code with session expiry and metadata-only events.</p><label>Scenario<select id="securityScenario"><option value="external">Unverified external provider</option><option value="login">Repeated incorrect access codes</option><option value="idle">Inactive session</option><option value="origin">Cross-origin request</option></select></label><button id="securityTest" class="ghost">Illustrate security outcome</button><pre id="securityOut" aria-live="polite">No simulated test</pre></section>
+<section class="card quota-demo"><p class="eyebrow">API USAGE / SIMULATION</p><h2>Quota guardrails</h2><p>Illustrate the local daily attempt cap of 10. A zero ledger is not proof of provider free eligibility. Actual provider remaining quota and billing stay unknown in the private runtime.</p><label>Illustrative attempts<select id="quotaAttempt"><option value="0">0 / 10</option><option value="7">7 / 10</option><option value="9">9 / 10</option><option value="10">10 / 10</option></select></label><button id="quotaTest" class="ghost">Illustrate usage threshold</button><progress id="quotaBar" max="10" value="0" aria-label="Simulated attempts"></progress><p id="quotaOutcome" role="status">SIMULATED · No warning</p></section><section class="card"><p class="eyebrow">DESIGN / TEN LOCAL FONTS</p><h2>Typography lab</h2><p>Pick a distinctive headline style. All ten curated fonts and licenses are shipped locally; no external font service is contacted at runtime.</p><div class="font-grid" id="fontCards"></div></section>
+<footer>Developed by Abhinay · ModelFluxQ 1.1.0 · Simulated demonstration only · Full runtime stays private</footer>
+</main>
+</body></html>
