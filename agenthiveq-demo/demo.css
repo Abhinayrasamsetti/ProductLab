@@ -29,3 +29,7 @@ button,input,select,textarea{font-family:inherit}body button:focus-visible,selec
 .governance-demo label{display:flex;align-items:center;gap:12px;font-size:14px;color:#b9a9d3}.governance-demo select{font:inherit;padding:9px;border:1px solid #654a94;background:#17132b;color:#e8d9ff;border-radius:8px}
 
 .sample-step{padding:16px}#analyticsDemo,#teamDemo{margin:15px 0}#checkpointDemo{min-height:30px}#wordCountDemo{width:auto}section button[disabled]{opacity:.4;cursor:not-allowed}button[hidden]{display:none}
+
+#portableDemoJSON{white-space:pre-wrap;overflow-wrap:anywhere;max-height:240px;overflow:auto;text-align:left;padding:12px;background:#1a1530;border-radius:8px;font-size:12px}#portableDemoReview{margin:16px 0}#catalogDemoSaved{margin-top:12px}
+
+.major-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}.major-grid article{padding:15px;border:1px solid #44345f;border-radius:12px;min-width:0;background:#19142d}.major-grid button{margin:5px 4px 5px 0;white-space:normal;max-width:100%}.major-grid pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px}.major-grid input{width:auto;min-width:0}.major-grid select{max-width:100%}.major-grid label{display:block}.major-grid p{overflow-wrap:anywhere}@media(max-width:660px){.major-grid{grid-template-columns:1fr}}

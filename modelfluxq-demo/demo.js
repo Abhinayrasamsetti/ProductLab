@@ -23,3 +23,15 @@ $("fallbackTest").onclick=()=>{$("fallbackOut").textContent="SIMULATED · Local 
 let simulatedGatewayUsed=false;
 $("gatewayTest").onclick=()=>{$("gatewayOut").textContent="SIMULATED · "+(simulatedGatewayUsed?"Idempotent replay; 1 new request":"New request; 1 new request")+" · external health unknown; no actual execution";simulatedGatewayUsed=true};
 $("gatewayReset").onclick=()=>{simulatedGatewayUsed=false;$("gatewayOut").textContent="SIMULATED · 0 new requests · external health unknown"};
+
+let demoRevision=2;
+$("historyRestoreDemo").onclick=()=>{if(demoRevision>=5){$("historyDemoOut").textContent="SIMULATED · Demo revision cap reached · no actual state change";return}demoRevision++;$("historyDemoOut").textContent="SIMULATED · restored r1 as new r"+demoRevision+" · r1 and r2 unchanged · no actual policy changed"};
+$("draftDemoCompare").onclick=()=>{$("draftDemoOut").textContent="SIMULATED · baseline example selects fixture; hypothetical "+$("draftDemoMode").value+" "+($("draftDemoMode").value==="local-only"?"blocks fixture when no eligible local model":"permits deterministic fixture")+" · illustrative active r"+demoRevision+" unchanged · no inference"};
+
+const simulatedProjects={bridge:0,alpha:0};
+function projectDemoText(){const k=$("projectDemo").value;$("projectDemoOut").textContent="SIMULATED · "+k+" "+simulatedProjects[k]+"/3 requests · "+(simulatedProjects[k]>=3?"local cap reached; blocked":"illustrative budget remains")+" · no actual execution"}
+$("projectDemo").onchange=projectDemoText;$("projectDemoAdmit").onclick=()=>{const k=$("projectDemo").value;if(simulatedProjects[k]<3)simulatedProjects[k]++;projectDemoText()};
+$("forecastDemoRun").onclick=()=>{const v=Number($("forecastDemoRate").value);$("forecastDemoOut").textContent="SIMULATED · "+(Number.isFinite(v)&&v>=0&&v<=100?"hypothetical USD "+(v*0.15).toFixed(4):"invalid assumption")+" · actual billing unknown"};
+$("healthDemoRun").onclick=()=>$("healthDemoOut").textContent="SIMULATED · example fixture observation passed; loopback Ollama not probed; external unknown/held · no actual probe";
+$("resetDemoRun").onclick=()=>$("resetDemoOut").textContent="SIMULATED · example reservation 12:00:00 plus 60 seconds → earliest local expiry 12:01:00 · vendor reset unknown";
+$("compareDemoRun").onclick=()=>$("compareDemoOut").textContent="SIMULATED · example same fixture suite baseline 3/4, candidate 4/4; +1 illustrative pass · not measured model quality";
