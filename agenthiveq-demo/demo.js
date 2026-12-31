@@ -122,3 +122,6 @@ D("demoApprovalInspect").addEventListener("click",()=>{D("demoApprovalContext").
 
 D("demoFailureChoice").addEventListener("change",()=>{D("demoFailureDiagnosis").textContent="Fictional selection changed. Inspect again."});
 D("demoFailureInspect").addEventListener("click",()=>{D("demoFailureDiagnosis").textContent=(D("demoFailureChoice").value==="blocked"?"Fictional initial unavailable node: specific cause unknown. Dependent node lacks recorded predecessor success; alternate route not selected.":"Fictional first unavailable record followed by successful retry; recovered, no unresolved node.")+" No actual retry, execution or diagnosis."});
+
+D("demoStageRevision").addEventListener("click",()=>{D("demoStageRevision").disabled=true;D("demoDiscardRevision").disabled=false;D("demoStageStatus").textContent="Fictional revision 7 staged in memory over saved revision 8. No actual save, restore or execution."});
+D("demoDiscardRevision").addEventListener("click",()=>{D("demoStageRevision").disabled=false;D("demoDiscardRevision").disabled=true;D("demoStageStatus").textContent="Fictional draft discarded. Saved revision 8 unchanged."});

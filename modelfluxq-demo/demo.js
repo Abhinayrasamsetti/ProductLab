@@ -72,3 +72,5 @@ $("reservationDemoRead").onclick=()=>{$("reservationDemoOut").textContent="SIMUL
 $("tokenDemoRead").onclick=()=>{$("tokenDemoOut").textContent="SIMULATED · "+($("tokenDemoCoverage").value==="partial"?"3 illustrative complete pairs, 2 missing; paired mean withheld.":"5 illustrative complete pairs; historical paired mean available in private runtime.")+" No actual token measurement, forecast change, provider call or billing.";};
 
 $("retireDemoRead").onclick=()=>{$("retireDemoOut").textContent="SIMULATED · "+($("retireDemoModel").value==="pinned"?"Held: model is explicitly preferred in the saved policy.":"Illustrative selector would choose another eligible local model.")+" Retained references remain; no removal authorization or actual model call.";};
+
+$("unregisterDemoRead").onclick=()=>{$("unregisterDemoOut").textContent="SIMULATED · Exact reviewed definition → short-lived preparation → owner confirmation → metadata receipt. No actual registry change, deletion, model call or physical weight removal.";};
