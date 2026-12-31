@@ -39,3 +39,6 @@ button,input,select,textarea{font-family:inherit}body button:focus-visible,selec
 #demoSkillDocument{white-space:pre-wrap;overflow-wrap:anywhere;border:1px solid #654a94;padding:14px;background:#17132b;border-radius:10px;font-size:13px}
 
 .route-demo-selected{outline:2px solid #4ad9aa}.route-demo-skipped{border-style:dashed;opacity:.75}#demoRouteInput{max-width:100%;width:12rem}
+
+#demoRepairGraph{width:100%;max-width:620px;height:auto;display:block;margin:12px auto}
+.demo-repair-hidden{display:none}
