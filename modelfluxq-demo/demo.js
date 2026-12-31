@@ -66,3 +66,5 @@ $("attemptDemoRead").onclick=()=>{$("attemptDemoOut").textContent="SIMULATED · 
 $("routeDiagnosticDemoRead").onclick=()=>{$("routeDiagnosticDemoOut").textContent="SIMULATED · "+({unknown:"Review saved registered chat route and explicitly check readiness.",busy:"Review current local activity; wait before an approved retry.",fixture:"Deterministic fixture selected, not AI.",blocked:"Review saved policy and supported capability."})[$("routeDiagnosticDemo").value]+" No probe, policy change or inference."};
 
 $("budgetDemoPlan").onclick=()=>{$("budgetDemoOut").textContent="SIMULATED · "+($("budgetDemoCount").value==="3"?"Three example attempts fit an invented four-attempt allowance.":"Only four of ten example attempts fit the invented allowance.")+" Budget arithmetic only; no actual admission, reservation or dispatch."};
+
+$("reservationDemoRead").onclick=()=>{$("reservationDemoOut").textContent="SIMULATED · Example busiest hour 5 retained reservations, example minute peak 2; current cap reference only. No live ledger, provider call or billing data."};

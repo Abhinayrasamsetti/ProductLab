@@ -114,3 +114,6 @@ D("demoUpgradeReset").addEventListener("click",()=>{demoUpgradeStep=0;renderDemo
 
 D("demoDepTool").addEventListener("change",()=>{D("demoDepToolStatus").textContent="Fictional policy not inspected.";D("demoDepStatus").textContent="Fictional setting changed. Inspect again."});
 D("demoDepInspect").addEventListener("click",()=>{const configured=D("demoDepTool").checked;D("demoDepToolStatus").textContent=configured?"Fictional configured, not runtime-tested.":"Fictional blocked: disabled tool policy.";D("demoDepStatus").textContent=(configured?"No fictional blocked nodes.":"One fictional blocked node.")+" No actual check, probe or approval performed."});
+
+D("demoRevChoice").addEventListener("change",()=>{D("demoRevResult").textContent="Fictional selection changed. Compare again."});
+D("demoRevCompare").addEventListener("click",()=>{D("demoRevResult").textContent=(D("demoRevChoice").value==="changed"?"Fictional revision 7 → 8: one added approval gate, one added link, one moved node; route unchanged.":"Fictional revision 7 → 7: identical normalized structure.")+" No actual comparison, execution, restore or approval."});
