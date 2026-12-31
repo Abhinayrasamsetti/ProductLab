@@ -39,3 +39,5 @@ $("compareDemoRun").onclick=()=>$("compareDemoOut").textContent="SIMULATED · ex
 $("demoWarmConsent").onchange=()=>{$("demoWarmStart").disabled=!$("demoWarmConsent").checked};
 $("demoReadinessCheck").onclick=()=>{$("demoReadinessOut").textContent="SIMULATION ONLY · model not observed loaded; no actual model check"};
 $("demoWarmStart").onclick=()=>{if(!$("demoWarmConsent").checked)return;$("demoReadinessOut").textContent="SIMULATION ONLY · illustrative loaded observation, expires quickly; no model loaded";$("demoWarmConsent").checked=false;$("demoWarmStart").disabled=true};
+
+$("demoDatasetRun").onclick=()=>{$("demoDatasetOut").textContent="SIMULATION ONLY · dataset r1 · policy r1 · deterministic fixture. Example baseline 1/2, candidate 2/2; +1 illustrative pass. No private data, model, measured latency or execution."};

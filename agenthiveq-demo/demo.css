@@ -37,3 +37,5 @@ button,input,select,textarea{font-family:inherit}body button:focus-visible,selec
 .demo-endpoints{display:flex;align-items:end;flex-wrap:wrap;gap:10px;margin-top:14px}.demo-endpoints label{display:grid;gap:4px;flex:1 1 130px}.demo-endpoints select{background:#17132b;color:#e8d9ff;border:1px solid #654a94;border-radius:8px;padding:8px;max-width:100%;font:inherit}.demo-endpoints button{margin:0}
 .demo-builder-nodes article{border-left:4px solid #b48aff}.demo-builder-nodes .demo-model{border-left-color:#55d8ef}.demo-builder-nodes .demo-memory{border-left-color:#78deb4}.demo-builder-nodes .demo-tool{border-left-color:#f5ad62}.demo-builder-nodes .demo-approval{border-left-color:#ff94bc}
 #demoSkillDocument{white-space:pre-wrap;overflow-wrap:anywhere;border:1px solid #654a94;padding:14px;background:#17132b;border-radius:10px;font-size:13px}
+
+.route-demo-selected{outline:2px solid #4ad9aa}.route-demo-skipped{border-style:dashed;opacity:.75}#demoRouteInput{max-width:100%;width:12rem}
