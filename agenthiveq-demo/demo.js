@@ -43,3 +43,17 @@ D("demoScheduleToggle").addEventListener("click",()=>{scheduleDemo=!scheduleDemo
 D("demoScheduleTick").addEventListener("click",()=>{if(scheduleDemo)D("demoScheduleResult").textContent="Simulated trigger reached human approval and stopped. No job actually ran."});
 D("demoSearchAction").addEventListener("click",()=>{D("demoCapabilityResult").textContent=D("demoSearchCapability").checked?"Simulated search allowed · shared metadata visible.":"Simulated search denied · shared metadata still visible."});
 D("demoBridgeAction").addEventListener("click",()=>{if(!D("demoBridgeConsent").checked){D("demoBridgeResult").textContent="Simulated consent missing. No request made.";return}D("demoBridgeConsent").checked=false;D("demoBridgeResult").textContent="Fictional local-deterministic fixture response · not real inference or network call."});
+
+// Public, browser-only onboarding simulation. No requests or persistence.
+let tourIndex=0;
+const tourStages=[
+ ["1. Preview the fictional template","A sample graph uses an outline, approval, word count and checklist.","Preview fictional plan"],
+ ["2. Review the fictional plan","New revision would replace graph only after explicit owner approval. No saved runtime data exists here.","Simulate apply"],
+ ["3. Enter a sample and review","Fictional input: Prepare a local onboarding checklist. No model or API key needed.","Simulate review"],
+ ["4. Start checkpointed","A real checkpoint would pin the saved graph and pause between steps.","Simulate start"],
+ ["5. Human approval","A real gate requires an explicit owner decision; this is only a demonstration.","Simulate approve"],
+ ["6. Inspect outcomes","Fictional outline, word count and checklist completed. Actual results and metadata require a private runtime.","Tour complete"]
+];
+function paintTour(){const [title,hint,next]=tourStages[tourIndex];document.getElementById("tourStep").textContent=title;document.getElementById("tourHint").textContent=hint;const b=document.getElementById("tourNext");b.textContent=next;b.disabled=tourIndex===tourStages.length-1}
+document.getElementById("tourNext").addEventListener("click",()=>{tourIndex=Math.min(tourIndex+1,tourStages.length-1);paintTour()});
+document.getElementById("tourReset").addEventListener("click",()=>{tourIndex=0;paintTour()});paintTour();
