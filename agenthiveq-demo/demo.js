@@ -85,3 +85,11 @@ let demoSharedStage=0;function renderSharedDemo(){const labels=["Publish fiction
 
 D("demoScenarioThreshold").addEventListener("change",()=>D("demoScenarioResults").replaceChildren());
 D("demoScenarioCheck").addEventListener("click",()=>{const box=D("demoScenarioResults"),threshold=Number(D("demoScenarioThreshold").value);box.replaceChildren();for(const n of [9,10,12]){const expected=n>=10,actual=n>=threshold,p=document.createElement("p");p.textContent="Fictional input "+n+" · baseline PASS · candidate "+(expected===actual?"PASS":"FAIL")+" · expected "+(expected?"match / 0 approval gates":"otherwise / 1 approval gate")+" · candidate "+(actual?"match / 0 approval gates":"otherwise / 1 approval gate");box.append(p)}const end=document.createElement("p");end.textContent="Simulation only. No actual run, tool call or approval.";box.append(end)});
+
+// Entirely fictional, ephemeral report; never present a digest as real or signed.
+let demoEvidenceCandidate=null,demoEvidenceRecord=null;
+D("demoScenarioThreshold").addEventListener("change",()=>{demoEvidenceCandidate=null;D("demoEvidenceRecord").disabled=true});
+D("demoScenarioCheck").addEventListener("click",()=>{demoEvidenceCandidate=Number(D("demoScenarioThreshold").value)===10?"PASS":"FAIL";D("demoEvidenceRecord").disabled=false});
+D("demoEvidenceRecord").addEventListener("click",()=>{if(!demoEvidenceCandidate)return;demoEvidenceRecord=demoEvidenceCandidate;D("demoEvidenceStatus").textContent="Fictional immutable report · candidate "+demoEvidenceRecord+". Private runtime creates a real SHA-256 integrity digest; this simulation does not. No execution or approval.";D("demoEvidenceRecheck").disabled=D("demoEvidenceReset").disabled=false});
+D("demoEvidenceRecheck").addEventListener("click",()=>{if(!demoEvidenceRecord)return;D("demoEvidenceStatus").textContent="Simulated HELD · original fictional source no longer retained. Recorded candidate "+demoEvidenceRecord+" unchanged. No execution."});
+D("demoEvidenceReset").addEventListener("click",()=>{demoEvidenceRecord=null;D("demoEvidenceStatus").textContent="No fictional report retained.";D("demoEvidenceRecheck").disabled=D("demoEvidenceReset").disabled=true});
