@@ -143,3 +143,7 @@ function renderArrangeDemo(tidy){
  D("demoArrangeStatus").textContent=tidy?"Fictional match/otherwise lanes; links and gate unchanged. No actual save or execution.":"Fictional overlapping draft. No live workflow."
 }
 D("demoArrangeCanvas").addEventListener("click",()=>renderArrangeDemo(true));D("demoResetArrange").addEventListener("click",()=>renderArrangeDemo(false));renderArrangeDemo(false);
+
+// Fictional link subdivision. No actual approval or runtime.
+function demoInsertLayout(inserted){D("demoInsertGraph").textContent=inserted?"Input → Approval gate → Read-only check":"Input → Read-only check";D("demoInsertStep").disabled=inserted;D("demoUndoInsert").disabled=!inserted;D("demoInsertStatus").textContent=inserted?"Fictional link subdivided. No actual save, execution or approval.":"Fictional original link restored. No actual save."}
+D("demoInsertStep").addEventListener("click",()=>demoInsertLayout(true));D("demoUndoInsert").addEventListener("click",()=>demoInsertLayout(false));
