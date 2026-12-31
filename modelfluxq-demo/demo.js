@@ -70,3 +70,5 @@ $("budgetDemoPlan").onclick=()=>{$("budgetDemoOut").textContent="SIMULATED · "+
 $("reservationDemoRead").onclick=()=>{$("reservationDemoOut").textContent="SIMULATED · Example busiest hour 5 retained reservations, example minute peak 2; current cap reference only. No live ledger, provider call or billing data."};
 
 $("tokenDemoRead").onclick=()=>{$("tokenDemoOut").textContent="SIMULATED · "+($("tokenDemoCoverage").value==="partial"?"3 illustrative complete pairs, 2 missing; paired mean withheld.":"5 illustrative complete pairs; historical paired mean available in private runtime.")+" No actual token measurement, forecast change, provider call or billing.";};
+
+$("retireDemoRead").onclick=()=>{$("retireDemoOut").textContent="SIMULATED · "+($("retireDemoModel").value==="pinned"?"Held: model is explicitly preferred in the saved policy.":"Illustrative selector would choose another eligible local model.")+" Retained references remain; no removal authorization or actual model call.";};

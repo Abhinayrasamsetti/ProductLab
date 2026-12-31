@@ -119,3 +119,6 @@ D("demoRevChoice").addEventListener("change",()=>{D("demoRevResult").textContent
 D("demoRevCompare").addEventListener("click",()=>{D("demoRevResult").textContent=(D("demoRevChoice").value==="changed"?"Fictional revision 7 → 8: one added approval gate, one added link, one moved node; route unchanged.":"Fictional revision 7 → 7: identical normalized structure.")+" No actual comparison, execution, restore or approval."});
 
 D("demoApprovalInspect").addEventListener("click",()=>{D("demoApprovalContext").textContent="Fictional pinned revision 8: one direct upstream success, current approval gate, two downstream nodes (one further gate), one unrelated future node and one skipped-route node. No actual checkpoint, approval or execution."});
+
+D("demoFailureChoice").addEventListener("change",()=>{D("demoFailureDiagnosis").textContent="Fictional selection changed. Inspect again."});
+D("demoFailureInspect").addEventListener("click",()=>{D("demoFailureDiagnosis").textContent=(D("demoFailureChoice").value==="blocked"?"Fictional initial unavailable node: specific cause unknown. Dependent node lacks recorded predecessor success; alternate route not selected.":"Fictional first unavailable record followed by successful retry; recovered, no unresolved node.")+" No actual retry, execution or diagnosis."});
