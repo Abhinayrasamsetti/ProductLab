@@ -111,3 +111,6 @@ D("demoUpgradeNext").addEventListener("click",()=>{if(!D("demoUpgradeNext").disa
 D("demoUpgradeApprove").addEventListener("click",()=>{if(demoUpgradeStep===2){demoUpgradeStep=3;renderDemoUpgrade()}});
 D("demoUpgradeDeny").addEventListener("click",()=>{if(demoUpgradeStep===2){demoUpgradeStep=5;renderDemoUpgrade()}});
 D("demoUpgradeReset").addEventListener("click",()=>{demoUpgradeStep=0;renderDemoUpgrade()});renderDemoUpgrade();
+
+D("demoDepTool").addEventListener("change",()=>{D("demoDepToolStatus").textContent="Fictional policy not inspected.";D("demoDepStatus").textContent="Fictional setting changed. Inspect again."});
+D("demoDepInspect").addEventListener("click",()=>{const configured=D("demoDepTool").checked;D("demoDepToolStatus").textContent=configured?"Fictional configured, not runtime-tested.":"Fictional blocked: disabled tool policy.";D("demoDepStatus").textContent=(configured?"No fictional blocked nodes.":"One fictional blocked node.")+" No actual check, probe or approval performed."});
