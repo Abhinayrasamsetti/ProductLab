@@ -57,3 +57,5 @@ const tourStages=[
 function paintTour(){const [title,hint,next]=tourStages[tourIndex];document.getElementById("tourStep").textContent=title;document.getElementById("tourHint").textContent=hint;const b=document.getElementById("tourNext");b.textContent=next;b.disabled=tourIndex===tourStages.length-1}
 document.getElementById("tourNext").addEventListener("click",()=>{tourIndex=Math.min(tourIndex+1,tourStages.length-1);paintTour()});
 document.getElementById("tourReset").addEventListener("click",()=>{tourIndex=0;paintTour()});paintTour();
+
+document.getElementById("demoWarmAction").addEventListener("click",()=>{const c=document.getElementById("demoWarmConsent"),status=document.getElementById("demoWarmState");if(!c.checked){status.textContent="Approve fictional load first (simulation).";return}c.checked=false;status.textContent="Fictional weights loaded · readiness observation only, not inference (simulation)."});
