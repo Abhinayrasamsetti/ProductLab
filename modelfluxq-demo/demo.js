@@ -35,3 +35,7 @@ $("forecastDemoRun").onclick=()=>{const v=Number($("forecastDemoRate").value);$(
 $("healthDemoRun").onclick=()=>$("healthDemoOut").textContent="SIMULATED · example fixture observation passed; loopback Ollama not probed; external unknown/held · no actual probe";
 $("resetDemoRun").onclick=()=>$("resetDemoOut").textContent="SIMULATED · example reservation 12:00:00 plus 60 seconds → earliest local expiry 12:01:00 · vendor reset unknown";
 $("compareDemoRun").onclick=()=>$("compareDemoOut").textContent="SIMULATED · example same fixture suite baseline 3/4, candidate 4/4; +1 illustrative pass · not measured model quality";
+
+$("demoWarmConsent").onchange=()=>{$("demoWarmStart").disabled=!$("demoWarmConsent").checked};
+$("demoReadinessCheck").onclick=()=>{$("demoReadinessOut").textContent="SIMULATION ONLY · model not observed loaded; no actual model check"};
+$("demoWarmStart").onclick=()=>{if(!$("demoWarmConsent").checked)return;$("demoReadinessOut").textContent="SIMULATION ONLY · illustrative loaded observation, expires quickly; no model loaded";$("demoWarmConsent").checked=false;$("demoWarmStart").disabled=true};
