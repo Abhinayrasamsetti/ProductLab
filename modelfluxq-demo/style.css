@@ -25,3 +25,13 @@ button{transition:background .15s,border-color .15s,transform .15s}button:not(:d
 @media(max-width:720px){#shell{grid-template-columns:1fr}aside{gap:.65rem}nav{grid-template-columns:repeat(2,minmax(0,1fr))}.nav{min-height:44px}.workspace{padding:.85rem}.login{margin:4vh auto;padding:1.5rem}.hero{min-height:0}.hero-bands{gap:.8rem}.hero h1{font-size:clamp(2rem,10vw,3rem)}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 .workspace{max-width:1260px;margin:0 auto;padding:2rem}.metric-grid .number{font-size:clamp(1.3rem,2.4vw,1.8rem)}.notice{margin:1.2rem 0 0;padding:.7rem .9rem;background:#0c1728;border-left:3px solid var(--orange);font-size:.83rem}.flowline{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.7rem;margin:1.3rem 0}.flowline div{flex:1;min-width:145px;text-align:center;border:1px solid var(--line);padding:1rem .65rem;border-radius:9px;background:#0c1929}.flowline span{color:var(--blue)}footer{font-family:var(--mono);font-size:.72rem;border-top:1px solid var(--line);padding:1rem 0;color:var(--muted)}@media(max-width:720px){.workspace{padding:.9rem}.flowline{display:grid;grid-template-columns:1fr;justify-items:stretch}.flowline span{text-align:center;transform:rotate(90deg)}.hero h1{font-size:clamp(2rem,10vw,3.2rem)}}
 .quota-demo progress{width:100%;height:10px;accent-color:var(--orange)}.quota-demo strong{font-family:var(--mono)}.quota-demo [role=status]{margin-top:.8rem}
+
+/* Clearly simulated directional flow, no live counters or auto requests. */
+.flowline div{animation:demo-stage 7s linear infinite}
+.flowline div:nth-of-type(2){animation-delay:1.55s}.flowline div:nth-of-type(3){animation-delay:3.7s}.flowline div:nth-of-type(4){animation-delay:6s}
+.flowline span{animation:demo-arrow 7s linear infinite}.flowline span:nth-of-type(2){animation-delay:1.55s}.flowline span:nth-of-type(3){animation-delay:3.7s}
+@keyframes demo-stage{0%,100%{border-color:#304a61;background:#0c1929}10%,17%{border-color:#88f2df;background:#17394a}26%{border-color:#304a61;background:#0c1929}}
+@keyframes demo-arrow{0%,100%{opacity:.55}10%,17%{opacity:1;color:#9afbe7}26%{opacity:.55}}
+.motion-restart *{animation:none!important}
+:root[data-motion="paused"] *, :root[data-motion="paused"] *::before, :root[data-motion="paused"] *::after{animation-play-state:paused!important;transition:none!important}
+@media(prefers-reduced-motion:reduce){.flowline div,.flowline span{animation:none!important}}
