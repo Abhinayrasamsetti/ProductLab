@@ -68,3 +68,5 @@ $("routeDiagnosticDemoRead").onclick=()=>{$("routeDiagnosticDemoOut").textConten
 $("budgetDemoPlan").onclick=()=>{$("budgetDemoOut").textContent="SIMULATED · "+($("budgetDemoCount").value==="3"?"Three example attempts fit an invented four-attempt allowance.":"Only four of ten example attempts fit the invented allowance.")+" Budget arithmetic only; no actual admission, reservation or dispatch."};
 
 $("reservationDemoRead").onclick=()=>{$("reservationDemoOut").textContent="SIMULATED · Example busiest hour 5 retained reservations, example minute peak 2; current cap reference only. No live ledger, provider call or billing data."};
+
+$("tokenDemoRead").onclick=()=>{$("tokenDemoOut").textContent="SIMULATED · "+($("tokenDemoCoverage").value==="partial"?"3 illustrative complete pairs, 2 missing; paired mean withheld.":"5 illustrative complete pairs; historical paired mean available in private runtime.")+" No actual token measurement, forecast change, provider call or billing.";};

@@ -117,3 +117,5 @@ D("demoDepInspect").addEventListener("click",()=>{const configured=D("demoDepToo
 
 D("demoRevChoice").addEventListener("change",()=>{D("demoRevResult").textContent="Fictional selection changed. Compare again."});
 D("demoRevCompare").addEventListener("click",()=>{D("demoRevResult").textContent=(D("demoRevChoice").value==="changed"?"Fictional revision 7 → 8: one added approval gate, one added link, one moved node; route unchanged.":"Fictional revision 7 → 7: identical normalized structure.")+" No actual comparison, execution, restore or approval."});
+
+D("demoApprovalInspect").addEventListener("click",()=>{D("demoApprovalContext").textContent="Fictional pinned revision 8: one direct upstream success, current approval gate, two downstream nodes (one further gate), one unrelated future node and one skipped-route node. No actual checkpoint, approval or execution."});
