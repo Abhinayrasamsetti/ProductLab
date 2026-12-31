@@ -125,3 +125,10 @@ D("demoFailureInspect").addEventListener("click",()=>{D("demoFailureDiagnosis").
 
 D("demoStageRevision").addEventListener("click",()=>{D("demoStageRevision").disabled=true;D("demoDiscardRevision").disabled=false;D("demoStageStatus").textContent="Fictional revision 7 staged in memory over saved revision 8. No actual save, restore or execution."});
 D("demoDiscardRevision").addEventListener("click",()=>{D("demoStageRevision").disabled=false;D("demoDiscardRevision").disabled=true;D("demoStageStatus").textContent="Fictional draft discarded. Saved revision 8 unchanged."});
+
+// Fictional local-only edit stack, not the platform runtime.
+let canvasCount=3,canvasUndo=[],canvasRedo=[];
+function demoCanvasRender(){D("demoCanvasStatus").textContent="Fictional "+canvasCount+"-node draft · saved revision 8 unchanged. No actual save or execution.";D("demoCanvasUndo").disabled=!canvasUndo.length;D("demoCanvasRedo").disabled=!canvasRedo.length;D("demoCanvasEdit").disabled=canvasCount>=20}
+D("demoCanvasEdit").addEventListener("click",()=>{if(canvasCount>=20)return;canvasUndo.push(canvasCount++);canvasRedo=[];demoCanvasRender()});
+D("demoCanvasUndo").addEventListener("click",()=>{if(!canvasUndo.length)return;canvasRedo.push(canvasCount);canvasCount=canvasUndo.pop();demoCanvasRender()});
+D("demoCanvasRedo").addEventListener("click",()=>{if(!canvasRedo.length)return;canvasUndo.push(canvasCount);canvasCount=canvasRedo.pop();demoCanvasRender()});
