@@ -76,3 +76,5 @@ $("retireDemoRead").onclick=()=>{$("retireDemoOut").textContent="SIMULATED · "+
 $("unregisterDemoRead").onclick=()=>{$("unregisterDemoOut").textContent="SIMULATED · Exact reviewed definition → short-lived preparation → owner confirmation → metadata receipt. No actual registry change, deletion, model call or physical weight removal.";};
 
 $("builderDemoRead").onclick=()=>{$("builderDemoOut").textContent="SIMULATED · "+($("builderDemoTask").value==="chat"?"Chat · Synthetic ping · exact expected fixture response · 1000 ms":"Classify · good service · exact positive · 1000 ms")+" → visual staging only. No actual dataset save, model run or provider call.";};
+
+$("historicalDemoRead").onclick=()=>{$("historicalDemoOut").textContent="SIMULATED · Earlier r"+$("historicalDemoSource").value+" → reviewed exact source → clean current r3 draft → separately reviewed new version. No actual dataset read, save or model run.";};

@@ -132,3 +132,14 @@ function demoCanvasRender(){D("demoCanvasStatus").textContent="Fictional "+canva
 D("demoCanvasEdit").addEventListener("click",()=>{if(canvasCount>=20)return;canvasUndo.push(canvasCount++);canvasRedo=[];demoCanvasRender()});
 D("demoCanvasUndo").addEventListener("click",()=>{if(!canvasUndo.length)return;canvasRedo.push(canvasCount);canvasCount=canvasUndo.pop();demoCanvasRender()});
 D("demoCanvasRedo").addEventListener("click",()=>{if(!canvasRedo.length)return;canvasUndo.push(canvasCount);canvasCount=canvasRedo.pop();demoCanvasRender()});
+
+// Fixed fictional positions and edges only; no runtime or request.
+const demoMessy=[[35,60],[285,150],[70,85],[340,40]],demoTidy=[[35,28],[385,28],[35,150],[385,150]];
+function renderArrangeDemo(tidy){
+ const pos=tidy?demoTidy:demoMessy;
+ for(let i=0;i<4;i++)D("demoArrangeGraph").querySelector('[data-arrange-node="'+i+'"]').setAttribute("transform","translate("+pos[i].join(" ")+")");
+ for(let i=0;i<2;i++){const [x,y]=pos[i*2],[X,Y]=pos[i*2+1];D("demoArrangeGraph").querySelector('[data-arrange-edge="'+i+'"]').setAttribute("d","M"+(x+140)+" "+(y+27)+" L"+X+" "+(Y+27))}
+ D("demoArrangeCanvas").disabled=tidy;D("demoResetArrange").disabled=!tidy;
+ D("demoArrangeStatus").textContent=tidy?"Fictional match/otherwise lanes; links and gate unchanged. No actual save or execution.":"Fictional overlapping draft. No live workflow."
+}
+D("demoArrangeCanvas").addEventListener("click",()=>renderArrangeDemo(true));D("demoResetArrange").addEventListener("click",()=>renderArrangeDemo(false));renderArrangeDemo(false);
