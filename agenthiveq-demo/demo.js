@@ -151,3 +151,7 @@ D("demoInsertStep").addEventListener("click",()=>demoInsertLayout(true));D("demo
 // Fictional same-kind tool binding, never actual execution.
 function demoReplaceBinding(replaced){D("demoReplaceGraph").textContent=replaced?"Input → Fingerprint → Review gate":"Input → Word count → Review gate";D("demoReplaceCapability").disabled=replaced;D("demoUndoReplace").disabled=!replaced;D("demoReplaceStatus").textContent=replaced?"Fictional tool changed; node identity, links and gate unchanged. No actual save, execution or grant.":"Fictional original binding restored. No actual save."}
 D("demoReplaceCapability").addEventListener("click",()=>demoReplaceBinding(true));D("demoUndoReplace").addEventListener("click",()=>demoReplaceBinding(false));
+
+// Fictional reload demonstration; no request or saved workflow.
+function demoReload(reloaded){D("demoReloadGraph").textContent=reloaded?"Fictional saved revision 9 · clean":"Fictional draft based on revision 8 · unsaved";D("demoReloadSaved").disabled=reloaded;D("demoResetReload").disabled=!reloaded;D("demoReloadStatus").textContent=reloaded?"Fictional latest saved revision loaded. No actual save, restore or execution.":"Fictional draft only."}
+D("demoReloadSaved").addEventListener("click",()=>demoReload(true));D("demoResetReload").addEventListener("click",()=>demoReload(false));
