@@ -80,3 +80,5 @@ $("builderDemoRead").onclick=()=>{$("builderDemoOut").textContent="SIMULATED · 
 $("historicalDemoRead").onclick=()=>{$("historicalDemoOut").textContent="SIMULATED · Earlier r"+$("historicalDemoSource").value+" → reviewed exact source → clean current r3 draft → separately reviewed new version. No actual dataset read, save or model run.";};
 
 $("draftDiffDemoRead").onclick=()=>{$("draftDiffDemoOut").textContent="SIMULATED · Position 1 changed: saved latency ceiling 1000 ms → draft 1500 ms. Position 2 added. Review only; no actual dataset read, save, or model run.";};
+
+$("datasetFileDemoRead").onclick=()=>{$("datasetFileDemoOut").textContent="SIMULATED · 2 valid synthetic cases → review → explicit stage into clean JSON draft → separate save/review. No actual file read, upload, dataset save or execution.";};

@@ -147,3 +147,7 @@ D("demoArrangeCanvas").addEventListener("click",()=>renderArrangeDemo(true));D("
 // Fictional link subdivision. No actual approval or runtime.
 function demoInsertLayout(inserted){D("demoInsertGraph").textContent=inserted?"Input → Approval gate → Read-only check":"Input → Read-only check";D("demoInsertStep").disabled=inserted;D("demoUndoInsert").disabled=!inserted;D("demoInsertStatus").textContent=inserted?"Fictional link subdivided. No actual save, execution or approval.":"Fictional original link restored. No actual save."}
 D("demoInsertStep").addEventListener("click",()=>demoInsertLayout(true));D("demoUndoInsert").addEventListener("click",()=>demoInsertLayout(false));
+
+// Fictional same-kind tool binding, never actual execution.
+function demoReplaceBinding(replaced){D("demoReplaceGraph").textContent=replaced?"Input → Fingerprint → Review gate":"Input → Word count → Review gate";D("demoReplaceCapability").disabled=replaced;D("demoUndoReplace").disabled=!replaced;D("demoReplaceStatus").textContent=replaced?"Fictional tool changed; node identity, links and gate unchanged. No actual save, execution or grant.":"Fictional original binding restored. No actual save."}
+D("demoReplaceCapability").addEventListener("click",()=>demoReplaceBinding(true));D("demoUndoReplace").addEventListener("click",()=>demoReplaceBinding(false));
